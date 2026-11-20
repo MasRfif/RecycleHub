@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+@source '../views';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../Modules/*/resources/js/**/*.{ts,tsx}';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-sans:
+        "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, -apple-system,
+        sans-serif;
+    --font-mono:
+        "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+        monospace;
+
+    --radius-sm: calc(var(--radius) - 4px);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) + 4px);
+
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+
+    --color-sidebar: var(--sidebar);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+    --radius: 0.625rem;
+
+    /* 60% Dominant Canvas & Ink */
+    --background: #f9faf6;
+    --foreground: #1b2414;
+
+    /* 30% Elevated Surfaces & Subtle Borders (Tints dari #EEC9BB & #E7BD74) */
+    --card: #ffffff;
+    --card-foreground: #1b2414;
+    --popover: #ffffff;
+    --popover-foreground: #1b2414;
+    --secondary: #f5eee0;
+    --secondary-foreground: #3d321c;
+    --muted: #f4ece8;
+    --muted-foreground: #5c6650;
+    --accent: #edf4e1;
+    --accent-foreground: #29870d;
+    --border: #dfe5d5;
+    --input: #cdd6bf;
+
+    /* 10% Primary Accent (#29870D) */
+    --primary: #29870d;
+    --primary-foreground: #ffffff;
+    --ring: #29870d;
+
+    /* Semantic Feedback */
+    --destructive: #be123c;
+    --destructive-foreground: #ffffff;
+
+    /* Sidebar Tokens */
+    --sidebar: #ffffff;
+    --sidebar-foreground: #1b2414;
+    --sidebar-primary: #29870d;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #eef5e3;
+    --sidebar-accent-foreground: #29870d;
+    --sidebar-border: #dfe5d5;
+    --sidebar-ring: #29870d;
+}
+
+.dark {
+    /* 60% Dominant Dark Canvas (Shades gelap dari palet) */
+    --background: #10140d;
+    --foreground: #f2f5ed;
+
+    /* 30% Elevated Dark Surfaces */
+    --card: #171d13;
+    --card-foreground: #f2f5ed;
+    --popover: #171d13;
+    --popover-foreground: #f2f5ed;
+    --secondary: #262218;
+    --secondary-foreground: #e7bd74;
+    --muted: #22291c;
+    --muted-foreground: #a5b099;
+    --accent: #243318;
+    --accent-foreground: #dee823;
+    --border: #2c3623;
+    --input: #38452c;
+
+    /* 10% Primary Accent Dark (#6A9230) */
+    --primary: #6a9230;
+    --primary-foreground: #ffffff;
+    --ring: #dee823;
+
+    --destructive: #f43f5e;
+    --destructive-foreground: #ffffff;
+
+    --sidebar: #13180f;
+    --sidebar-foreground: #e4ebd9;
+    --sidebar-primary: #6a9230;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #223016;
+    --sidebar-accent-foreground: #dee823;
+    --sidebar-border: #293320;
+    --sidebar-ring: #6a9230;
+}
+
+@layer base {
+    * {
+        @apply border-border outline-ring/50;
+    }
+
+    body {
+        @apply bg-background text-foreground font-sans antialiased selection:bg-primary/15 selection:text-primary;
+    }
+}
